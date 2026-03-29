@@ -110,3 +110,8 @@
 - [ ] Verify all features working
 - [ ] Create checkpoint for delivery
 - [ ] Prepare project for publishing
+
+## Phase 8: Support & Donations
+- [x] Create Support screen
+- [x] Add PayPal donation button with custom amount input
+- [x] Implement system browser PayPal integration

@@ -29,6 +29,10 @@ const MAPPING = {
   "trash": "delete",
   "magnifyingglass": "search",
   "line.3.horizontal": "menu",
+  "heart.fill": "favorite",
+  "star.fill": "star",
+  "bolt.fill": "flash-on",
+  "person.2.fill": "group",
 } as IconMapping;
 
 /**

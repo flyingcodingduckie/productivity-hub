@@ -3,14 +3,27 @@ import { ScreenContainer } from "@/components/screen-container";
 import { IconSymbol } from "@/components/ui/icon-symbol";
 import { useColors } from "@/hooks/use-colors";
 import { useGoalContext } from "@/lib/goal-context";
+import { AddGoalModal } from "@/components/modals/add-goal-modal";
 import { useState } from "react";
 
 export default function GoalsScreen() {
   const colors = useColors();
-  const { goals, deleteGoal, getGoalProgress, isLoading } = useGoalContext();
+  const { goals, addGoal, deleteGoal, toggleMilestone, getGoalProgress, isLoading } =
+    useGoalContext();
   const [expandedGoal, setExpandedGoal] = useState<string | null>(null);
+  const [modalVisible, setModalVisible] = useState(false);
 
   const activeGoals = goals.filter((g) => g.status === "active");
+
+  const handleAddGoal = async (title: string, targetDate: string, milestones: string[]) => {
+    await addGoal({
+      title,
+      targetDate,
+      status: "active",
+      milestones: [],
+      description: "",
+    });
+  };
 
   if (isLoading) {
     return (
@@ -24,7 +37,10 @@ export default function GoalsScreen() {
     <ScreenContainer className="p-4">
       <View className="flex-row items-center justify-between mb-6">
         <Text className="text-2xl font-bold text-foreground">Goals</Text>
-        <TouchableOpacity className="bg-primary rounded-full p-3">
+        <TouchableOpacity
+          onPress={() => setModalVisible(true)}
+          className="bg-primary rounded-full p-3"
+        >
           <IconSymbol name="plus" size={24} color={colors.background} />
         </TouchableOpacity>
       </View>
@@ -61,9 +77,12 @@ export default function GoalsScreen() {
                       <Text className="text-xs font-semibold text-background">{progress}%</Text>
                     </View>
                     <IconSymbol
-                      name={isExpanded ? "chevron.right" : "chevron.right"}
+                      name="chevron.right"
                       size={18}
                       color={colors.muted}
+                      style={{
+                        transform: [{ rotate: isExpanded ? "90deg" : "0deg" }],
+                      }}
                     />
                   </View>
                 </TouchableOpacity>
@@ -88,7 +107,10 @@ export default function GoalsScreen() {
                         keyExtractor={(m) => m.id}
                         scrollEnabled={false}
                         renderItem={({ item: milestone }) => (
-                          <View className="flex-row items-center gap-2 mb-2">
+                          <TouchableOpacity
+                            onPress={() => toggleMilestone(item.id, milestone.id)}
+                            className="flex-row items-center gap-2 mb-2"
+                          >
                             <View
                               className="w-4 h-4 rounded border border-success"
                               style={{
@@ -102,7 +124,7 @@ export default function GoalsScreen() {
                             >
                               {milestone.title}
                             </Text>
-                          </View>
+                          </TouchableOpacity>
                         )}
                       />
                     )}
@@ -121,6 +143,14 @@ export default function GoalsScreen() {
           }}
         />
       )}
+
+      <AddGoalModal
+        visible={modalVisible}
+        onClose={() => setModalVisible(false)}
+        onAdd={(title, targetDate, milestones) => {
+          handleAddGoal(title, targetDate, milestones);
+        }}
+      />
     </ScreenContainer>
   );
 }

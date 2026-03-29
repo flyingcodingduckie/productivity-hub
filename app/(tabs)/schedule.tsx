@@ -3,12 +3,14 @@ import { ScreenContainer } from "@/components/screen-container";
 import { IconSymbol } from "@/components/ui/icon-symbol";
 import { useColors } from "@/hooks/use-colors";
 import { useTimeBlockContext } from "@/lib/timeblock-context";
+import { AddTimeBlockModal } from "@/components/modals/add-timeblock-modal";
 import { useState } from "react";
 
 export default function ScheduleScreen() {
   const colors = useColors();
-  const { timeBlocks, deleteTimeBlock, isLoading } = useTimeBlockContext();
+  const { timeBlocks, addTimeBlock, deleteTimeBlock, isLoading } = useTimeBlockContext();
   const [selectedDate, setSelectedDate] = useState(new Date().toISOString().split("T")[0]);
+  const [modalVisible, setModalVisible] = useState(false);
 
   const getTodayTimeBlocks = () => {
     return timeBlocks
@@ -23,6 +25,22 @@ export default function ScheduleScreen() {
     return colors_array[index % colors_array.length];
   };
 
+  const handleAddTimeBlock = async (
+    title: string,
+    startTime: string,
+    endTime: string,
+    reminderMinutes?: number
+  ) => {
+    await addTimeBlock({
+      title,
+      startTime,
+      endTime,
+      date: selectedDate,
+      reminderMinutes,
+      description: "",
+    });
+  };
+
   if (isLoading) {
     return (
       <ScreenContainer className="items-center justify-center">
@@ -35,7 +53,10 @@ export default function ScheduleScreen() {
     <ScreenContainer className="p-4">
       <View className="flex-row items-center justify-between mb-6">
         <Text className="text-2xl font-bold text-foreground">Schedule</Text>
-        <TouchableOpacity className="bg-primary rounded-full p-3">
+        <TouchableOpacity
+          onPress={() => setModalVisible(true)}
+          className="bg-primary rounded-full p-3"
+        >
           <IconSymbol name="plus" size={24} color={colors.background} />
         </TouchableOpacity>
       </View>
@@ -65,8 +86,10 @@ export default function ScheduleScreen() {
                   <Text className="text-xs text-muted mt-1">
                     {item.startTime} - {item.endTime}
                   </Text>
-                  {item.description && (
-                    <Text className="text-xs text-muted mt-1">{item.description}</Text>
+                  {item.reminderMinutes && item.reminderMinutes > 0 && (
+                    <Text className="text-xs text-primary mt-1">
+                      Reminder: {item.reminderMinutes}m before
+                    </Text>
                   )}
                 </View>
                 <TouchableOpacity onPress={() => deleteTimeBlock(item.id)}>
@@ -81,11 +104,17 @@ export default function ScheduleScreen() {
       <View className="bg-surface rounded-lg p-4">
         <Text className="text-sm text-muted mb-3">Upcoming Reminders</Text>
         <Text className="text-sm text-foreground">
-          {timeBlocksForToday.filter((tb) => tb.reminderMinutes).length === 0
+          {timeBlocksForToday.filter((tb) => tb.reminderMinutes && tb.reminderMinutes > 0).length === 0
             ? "No reminders set"
-            : `${timeBlocksForToday.filter((tb) => tb.reminderMinutes).length} reminders`}
+            : `${timeBlocksForToday.filter((tb) => tb.reminderMinutes && tb.reminderMinutes > 0).length} reminders`}
         </Text>
       </View>
+
+      <AddTimeBlockModal
+        visible={modalVisible}
+        onClose={() => setModalVisible(false)}
+        onAdd={handleAddTimeBlock}
+      />
     </ScreenContainer>
   );
 }

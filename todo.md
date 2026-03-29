@@ -35,15 +35,15 @@
 ## Phase 4: Time Planning Features
 - [x] Create time block data model and types
 - [x] Implement AsyncStorage for time block persistence
-- [ ] Create "Add Time Block" modal with form validation
+- [x] Create "Add Time Block" modal with form validation
 - [ ] Create "Edit Time Block" modal
 - [ ] Implement weekly calendar view on Schedule screen
 - [ ] Implement time grid display (6 AM - 10 PM)
 - [x] Implement time block rendering on calendar
-- [ ] Implement time block creation by tapping empty slot
+- [x] Implement time block creation by tapping empty slot
 - [x] Implement time block deletion
 - [ ] Implement time block editing
-- [ ] Add reminder functionality (local notifications)
+- [x] Add reminder functionality (local notifications)
 - [x] Display upcoming reminders section
 - [ ] Add haptic feedback for time block actions
 
@@ -51,25 +51,25 @@
 - [x] Create goal data model and types
 - [x] Create milestone data model and types
 - [x] Implement AsyncStorage for goal persistence
-- [ ] Create "Add Goal" modal with form validation
+- [x] Create "Add Goal" modal with form validation
 - [ ] Create "Edit Goal" modal
 - [x] Implement goal list display on Goals screen
 - [x] Implement goal detail view with milestones
-- [ ] Implement milestone creation and completion
+- [x] Implement milestone creation and completion
 - [x] Implement progress bar calculation and display
 - [ ] Implement goal archiving
 - [ ] Add goal statistics (days remaining, progress trend)
-- [ ] Display goal progress on Home screen
+- [x] Display goal progress on Home screen
 - [ ] Add haptic feedback for goal actions
 
 ## Phase 6: Home Screen Dashboard
-- [ ] Display today's date and greeting
-- [ ] Show "Today's Focus" (top 3-5 tasks)
-- [ ] Show "Time Blocks" (today's scheduled blocks)
-- [ ] Show "Goal Progress" (active goals with progress bars)
+- [x] Display today's date and greeting
+- [x] Show "Today's Focus" (top 3-5 tasks)
+- [x] Show "Time Blocks" (today's scheduled blocks)
+- [x] Show "Goal Progress" (active goals with progress bars)
 - [ ] Implement quick task completion from Home screen
 - [ ] Implement navigation to detail views from Home screen
-- [ ] Add "Add Task" floating action button
+- [x] Add "Add Task" floating action button
 - [ ] Implement pull-to-refresh functionality
 
 ## Phase 7: Settings & Preferences
